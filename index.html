@@ -440,14 +440,32 @@
   /* Fully Kiosk (PLUS): a tecla de volume+ chega como evento da app, não como keydown.
      Requer: Advanced Web Settings > Enable JavaScript Interface. */
   window.aoVolumeCimaFully = function(){
-    if(DEBUG){ elDebug.textContent = "🔑 Fully Kiosk: evento volumeUp recebido"; }
+    if(DEBUG){ elDebug.style.display = "block"; elDebug.textContent = "Fully Kiosk: evento volumeUp RECEBIDO (" + new Date().toLocaleTimeString() + ")"; }
     avancar();
   };
-  try{
-    if(window.fully && typeof window.fully.bind === "function"){
-      window.fully.bind("volumeUp", "aoVolumeCimaFully();");
-    }
-  }catch(e){}
+  let fullyLigado = false;
+  function ligarFully(){
+    if(fullyLigado) return true;
+    try{
+      if(window.fully && typeof window.fully.bind === "function"){
+        window.fully.bind("volumeUp", "aoVolumeCimaFully();");
+        fullyLigado = true;
+      }
+    }catch(e){}
+    return fullyLigado;
+  }
+  function estadoFully(){
+    return "fully: " + (window.fully ? "SIM" : "NÃO")
+         + "  |  bind volumeUp: " + (fullyLigado ? "LIGADO" : "NÃO LIGADO");
+  }
+  if(!ligarFully()){                      // tenta durante ~10 s, caso a interface demore a aparecer
+    let tentativas = 0;
+    const t = setInterval(() => {
+      tentativas++;
+      if(ligarFully() || tentativas >= 20){ clearInterval(t); if(DEBUG) elDebug.textContent = estadoFully(); }
+    }, 500);
+  }
+  if(DEBUG){ elDebug.textContent = estadoFully() + "\n\nPrime o botão do comando..."; }
 
   mostrar();
   iniciarMedia();   // só logótipo: sem pedidos de rede ao lista.txt
