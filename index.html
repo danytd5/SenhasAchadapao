@@ -288,7 +288,7 @@
   const elNumero = document.getElementById("numero");
   const ding     = document.getElementById("ding");
   const elDebug  = document.getElementById("debug");
-  const DEBUG    = location.hash.toLowerCase().includes("debug");
+  let DEBUG      = location.hash.toLowerCase().includes("debug");
   if(DEBUG){ elDebug.style.display = "block"; elDebug.textContent = "Prime uma tecla do comando..."; }
 
   let senha = 0; const MIN = 0, MAX = 999; let ultimoAvanco = 0;
@@ -436,6 +436,18 @@
     requestAnimationFrame(rolar);
   }
   iniciarRodape();
+
+  /* Fully Kiosk (PLUS): a tecla de volume+ chega como evento da app, não como keydown.
+     Requer: Advanced Web Settings > Enable JavaScript Interface. */
+  window.aoVolumeCimaFully = function(){
+    if(DEBUG){ elDebug.textContent = "🔑 Fully Kiosk: evento volumeUp recebido"; }
+    avancar();
+  };
+  try{
+    if(window.fully && typeof window.fully.bind === "function"){
+      window.fully.bind("volumeUp", "aoVolumeCimaFully();");
+    }
+  }catch(e){}
 
   mostrar();
   iniciarMedia();   // só logótipo: sem pedidos de rede ao lista.txt
