@@ -37,10 +37,6 @@
   .lado-media{
     flex:1 1 44%; position:relative; overflow:hidden;
     background-color:var(--fundo);
-    background-image:url("padaria.png");
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
   }
   .palco{ position:absolute; inset:0; }
   .palco .media{
@@ -173,21 +169,7 @@
 
      A lista abaixo é só uma RESERVA, usada se o lista.txt faltar.
      ============================================================ */
-  let MEDIA = [
-    "saloio1.jpg",
-    "ciclo.mp4",
-    "forno.jpg",
-    "diamae1.jpg",
-    "lenha.png",
-    "armonio.png",
-    "avolurdes.png",
-    "diamae2.jpg",
-    "coracao.jpg",
-    "logo.png",
-    "massamae.png",
-    "mae.png",
-    "vbroa.mp4",
-  ];
+  let MEDIA = [];   // só o logótipo (sem fotos nem vídeos)
   const SEGUNDOS_IMAGEM = 8;   // tempo de cada imagem no ecrã
   /* ============================================================ */
 
@@ -454,7 +436,7 @@
   iniciarRodape();
 
   mostrar();
-  carregarLista();
+  iniciarMedia();   // só logótipo: sem pedidos de rede ao lista.txt
 </script>
 </body>
 </html>
