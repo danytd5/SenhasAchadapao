@@ -336,6 +336,7 @@
       || e.key==="AudioVolumeUp"||e.key==="VolumeUp"||e.keyCode===175
       || e.key==="F5"||e.key==="F8";
   }
+  function ehVolumeUp(e){ return e.key==="AudioVolumeUp"||e.key==="VolumeUp"||e.keyCode===175||e.keyCode===24; }
   function ehRecuar(e){ return e.key==="ArrowLeft"||e.key==="ArrowDown"||e.key==="PageUp"; }
   function ehReiniciar(e){ return e.key==="r"||e.key==="R"; }
   function ehDebugToggle(e){ return e.key==="d"||e.key==="D"; }
@@ -347,7 +348,8 @@
         +'\n\nSe este é o teu botão bluetooth,\ndiz ao técnico qual é o "key" mostrado.';
     }
     if(e.repeat) return;
-    if(ehAvancar(e)){ e.preventDefault(); avancar(); }
+    if(ehVolumeUp(e)){ e.preventDefault(); avancar(); }   // VolumeUp -> troca de senha
+    else if(ehAvancar(e)){ e.preventDefault(); avancar(); }
     else if(ehRecuar(e)){ e.preventDefault(); recuar(); }
     else if(ehReiniciar(e)){ reiniciar(); }
   });
