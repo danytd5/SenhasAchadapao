@@ -439,8 +439,15 @@
 
   /* Fully Kiosk (PLUS): a tecla de volume+ chega como evento da app, não como keydown.
      Requer: Advanced Web Settings > Enable JavaScript Interface. */
+  const VERSAO = "v-fully-2";
+  let avisoT = null;
+  function avisoTemp(txt, ms){
+    elDebug.style.display = "block"; elDebug.textContent = txt;
+    clearTimeout(avisoT);
+    if(!DEBUG) avisoT = setTimeout(() => { elDebug.style.display = "none"; }, ms);
+  }
   window.aoVolumeCimaFully = function(){
-    if(DEBUG){ elDebug.style.display = "block"; elDebug.textContent = "Fully Kiosk: evento volumeUp RECEBIDO (" + new Date().toLocaleTimeString() + ")"; }
+    avisoTemp("Fully Kiosk: evento volumeUp RECEBIDO (" + new Date().toLocaleTimeString() + ")", 5000);
     avancar();
   };
   let fullyLigado = false;
@@ -462,10 +469,10 @@
     let tentativas = 0;
     const t = setInterval(() => {
       tentativas++;
-      if(ligarFully() || tentativas >= 20){ clearInterval(t); if(DEBUG) elDebug.textContent = estadoFully(); }
+      if(ligarFully() || tentativas >= 20){ clearInterval(t); avisoTemp(VERSAO + "  |  " + estadoFully(), 15000); }
     }, 500);
   }
-  if(DEBUG){ elDebug.textContent = estadoFully() + "\n\nPrime o botão do comando..."; }
+  avisoTemp(VERSAO + "  |  " + estadoFully() + "\n\nPrime o botão do comando...", 15000);
 
   mostrar();
   iniciarMedia();   // só logótipo: sem pedidos de rede ao lista.txt
