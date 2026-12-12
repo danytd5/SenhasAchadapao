@@ -291,7 +291,22 @@
   let DEBUG      = location.hash.toLowerCase().includes("debug");
   if(DEBUG){ elDebug.style.display = "block"; elDebug.textContent = "Prime uma tecla do comando..."; }
 
-  let senha = 0; const MIN = 0, MAX = 999; let ultimoAvanco = 0;
+  const MIN = 0, MAX = 999; let ultimoAvanco = 0;
+
+  /* A senha fica guardada no aparelho: se a página recarregar, ou mesmo no dia
+     seguinte, continua no número do último cliente. Só volta a 00 se carregares em R. */
+  const CHAVE = "achadapao_senha";
+  function lerSenha(){
+    try{
+      const d = JSON.parse(localStorage.getItem(CHAVE) || "null");
+      if(d && Number.isInteger(d.senha) && d.senha >= MIN && d.senha <= MAX) return d.senha;
+    }catch(e){}
+    return 0;
+  }
+  function guardarSenha(){
+    try{ localStorage.setItem(CHAVE, JSON.stringify({ senha: senha })); }catch(e){}
+  }
+  let senha = lerSenha();
 
   function mostrar(){ elNumero.textContent = String(senha).padStart(2, "0"); }
   function avivar(){ elNumero.classList.remove("flare"); void elNumero.offsetWidth; elNumero.classList.add("flare"); }
@@ -322,10 +337,10 @@
   function avancar(){
     const agora = Date.now();
     if(agora - ultimoAvanco < 200) return; ultimoAvanco = agora;
-    if(senha < MAX){ senha++; mostrar(); anunciar(senha); avivar(); }
+    if(senha < MAX){ senha++; guardarSenha(); mostrar(); anunciar(senha); avivar(); }
   }
-  function recuar(){ if(senha > MIN){ senha--; mostrar(); avivar(); } }
-  function reiniciar(){ senha = 0; mostrar(); avivar(); }
+  function recuar(){ if(senha > MIN){ senha--; guardarSenha(); mostrar(); avivar(); } }
+  function reiniciar(){ senha = 0; guardarSenha(); mostrar(); avivar(); }
 
   function ehOK(e){ return e.key==="Enter"||e.key==="Select"||e.keyCode===13||e.keyCode===23; }
   function ehAvancar(e){
@@ -469,10 +484,10 @@
     let tentativas = 0;
     const t = setInterval(() => {
       tentativas++;
-      if(ligarFully() || tentativas >= 20){ clearInterval(t); avisoTemp(VERSAO + "  |  " + estadoFully(), 15000); }
+      if(ligarFully() || tentativas >= 20){ clearInterval(t); if(DEBUG) avisoTemp(VERSAO + "  |  " + estadoFully(), 15000); }
     }, 500);
   }
-  avisoTemp(VERSAO + "  |  " + estadoFully() + "\n\nPrime o botão do comando...", 15000);
+  if(DEBUG) avisoTemp(VERSAO + "  |  " + estadoFully() + "\n\nPrime o botão do comando...", 15000);
 
   mostrar();
   iniciarMedia();   // só logótipo: sem pedidos de rede ao lista.txt
