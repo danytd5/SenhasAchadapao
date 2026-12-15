@@ -288,7 +288,8 @@
   const elNumero = document.getElementById("numero");
   const ding     = document.getElementById("ding");
   const elDebug  = document.getElementById("debug");
-  let DEBUG      = location.hash.toLowerCase().includes("debug");
+  let DEBUG      = (location.hash + location.search).toLowerCase().includes("debug");
+  const INICIO_PAGINA = Date.now();
   if(DEBUG){ elDebug.style.display = "block"; elDebug.textContent = "Prime uma tecla do comando..."; }
 
   const MIN = 0, MAX = 999; let ultimoAvanco = 0;
@@ -363,9 +364,8 @@
 
   document.addEventListener("keydown", (e) => {
     if(ehDebugToggle(e)){ DEBUG = !DEBUG; elDebug.style.display = DEBUG ? "block" : "none"; return; }
-    if(DEBUG){
-      elDebug.textContent = '🔑 key="'+e.key+'"   code="'+e.code+'"   keyCode='+e.keyCode
-        +'\n\nSe este é o teu botão bluetooth,\ndiz ao técnico qual é o "key" mostrado.';
+    if(DEBUG || Date.now() - INICIO_PAGINA < 90000){   // nos 1.os 90 s mostra a tecla recebida
+      avisoTemp('Tecla recebida:  key="'+e.key+'"   code="'+e.code+'"   keyCode='+e.keyCode, 4000);
     }
     if(e.repeat) return;
     if(ehVolumeUp(e)){ e.preventDefault(); avancar(); }   // VolumeUp -> troca de senha
