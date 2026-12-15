@@ -348,8 +348,13 @@
       || e.key===" "||e.key==="Spacebar"
       || e.key==="PageDown"
       || e.key==="ArrowUp"||e.key==="ArrowRight"
-      || e.key==="AudioVolumeUp"||e.key==="VolumeUp"||e.keyCode===175
-      || e.key==="F5"||e.key==="F8";
+      || e.key==="AudioVolumeUp"||e.key==="VolumeUp"||e.keyCode===175;
+  }
+  /* Apresentador de slides USB: o botão do topo costuma mandar F5, Esc, "b" ou ".".
+     Ignora-os (sem avançar nem recarregar a página) para não mexerem na senha por engano. */
+  function ehIgnorar(e){
+    return e.key==="F5"||e.key==="F8"||e.key==="Escape"||e.key==="Esc"
+        || e.key==="b"||e.key==="B"||e.key===".";
   }
   function ehVolumeUp(e){ return e.key==="AudioVolumeUp"||e.key==="VolumeUp"||e.keyCode===175||e.keyCode===24; }
   function ehRecuar(e){ return e.key==="ArrowLeft"||e.key==="ArrowDown"||e.key==="PageUp"; }
@@ -366,6 +371,7 @@
     if(ehVolumeUp(e)){ e.preventDefault(); avancar(); }   // VolumeUp -> troca de senha
     else if(ehAvancar(e)){ e.preventDefault(); avancar(); }
     else if(ehRecuar(e)){ e.preventDefault(); recuar(); }
+    else if(ehIgnorar(e)){ e.preventDefault(); }
     else if(ehReiniciar(e)){ reiniciar(); }
   });
 
