@@ -292,7 +292,7 @@
   const INICIO_PAGINA = Date.now();
   if(DEBUG){ elDebug.style.display = "block"; elDebug.textContent = "Prime uma tecla do comando..."; }
 
-  const MIN = 0, MAX = 999; let ultimoAvanco = 0;
+  const MIN = 0, MAX = 99; let ultimoAvanco = 0;   // as senhas vão de 00 a 99 e voltam a 00
 
   /* A senha fica guardada no aparelho: se a página recarregar, ou mesmo no dia
      seguinte, continua no número do último cliente. Só volta a 00 se carregares em R. */
@@ -300,7 +300,7 @@
   function lerSenha(){
     try{
       const d = JSON.parse(localStorage.getItem(CHAVE) || "null");
-      if(d && Number.isInteger(d.senha) && d.senha >= MIN && d.senha <= MAX) return d.senha;
+      if(d && Number.isInteger(d.senha) && d.senha >= MIN) return d.senha % (MAX + 1);
     }catch(e){}
     return 0;
   }
@@ -338,9 +338,10 @@
   function avancar(){
     const agora = Date.now();
     if(agora - ultimoAvanco < 200) return; ultimoAvanco = agora;
-    if(senha < MAX){ senha++; guardarSenha(); mostrar(); anunciar(senha); avivar(); }
+    senha = (senha + 1) % (MAX + 1);   // depois do 99 volta ao 00
+    guardarSenha(); mostrar(); anunciar(senha); avivar();
   }
-  function recuar(){ if(senha > MIN){ senha--; guardarSenha(); mostrar(); avivar(); } }
+  function recuar(){ senha = (senha + MAX) % (MAX + 1); guardarSenha(); mostrar(); avivar(); }   // antes do 00 vem o 99
   function reiniciar(){ senha = 0; guardarSenha(); mostrar(); avivar(); }
 
   function ehOK(e){ return e.key==="Enter"||e.key==="Select"||e.keyCode===13||e.keyCode===23; }
